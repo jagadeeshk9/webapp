@@ -25,4 +25,15 @@ function add(i){cart.push(menu[i]);document.getElementById("count").textContent=
 function showCart(){if(!cart.length){toast("Your party cart is empty—add something tasty!");return}var sum=cart.reduce(function(a,x){return a+x[2]},0);alert("Your New Year party cart:\n\n"+cart.map(function(x){return x[0]+" — ₹"+x[2]}).join("\n")+"\n\nTotal: ₹"+sum+"\n\nDemo only — no real order or payment.");}
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.tt);window.tt=setTimeout(function(){t.style.display="none"},2400)}
 render();
-</script></body></html>
+</script><style>
+.careFab{position:fixed;right:22px;bottom:22px;z-index:30;background:#ffd36a;color:#251d35;border:0;border-radius:30px;padding:14px 18px;font-weight:900;box-shadow:0 12px 35px #0005}.carePanel{display:none;position:fixed;right:22px;bottom:82px;z-index:31;width:min(350px,calc(100vw - 32px));background:#fff;color:#252038;border-radius:18px;box-shadow:0 22px 65px #0007;overflow:hidden}.carePanel.open{display:block}.careHead{background:linear-gradient(120deg,#302344,#563650);color:#fff;padding:18px}.careHead h3{margin:0 0 5px}.careHead p{margin:0;color:#e0d5e8;font-size:12px}.careBody{padding:16px}.careBody details{border-bottom:1px solid #eee;padding:11px 0;font-size:13px}.careBody summary{font-weight:800;cursor:pointer}.careBody details p{color:#666;font-size:12px;line-height:1.5}.careLinks{display:flex;gap:8px;margin-top:14px}.careLinks a{flex:1;text-align:center;background:#fff4dc;color:#5b3c20;padding:10px;border-radius:9px;font-size:12px;font-weight:800}.careClose{float:right;background:transparent;color:#fff;border:0;font-size:20px}
+</style>
+<button class="careFab" onclick="toggleCare()">💬 Customer Care</button>
+<div class="carePanel" id="carePanel"><div class="careHead"><button class="careClose" onclick="toggleCare()">×</button><h3>We're here to help 💛</h3><p>New Year food app support · Demo help center</p></div><div class="careBody">
+<details><summary>How do I add food to my cart?</summary><p>Tap “Add to party +” on any menu card. Open Party Cart to review your items and total.</p></details>
+<details><summary>Can I place a real order?</summary><p>This is a demo website. Orders and payments aren't sent to restaurants or payment providers.</p></details>
+<details><summary>How do I use the promo code?</summary><p>NYE2027 is a sample celebration code displayed for the theme. Discounts aren't applied in this demo.</p></details>
+<details><summary>Are delivery times live?</summary><p>No. Menu details and delivery information are sample content, not live restaurant data.</p></details>
+<div class="careLinks"><a href="mailto:support@example.com?subject=Food%20App%20Support">✉ Email support</a><a href="index.jsp">🏠 Main site</a></div><p style="font-size:10px;color:#888;margin:12px 0 0">Email address is a placeholder. Replace it with your support inbox.</p>
+</div></div>
+<script>function toggleCare(){document.getElementById("carePanel").classList.toggle("open")}</script></body></html>
